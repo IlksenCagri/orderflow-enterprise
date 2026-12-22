@@ -44,3 +44,10 @@ The public portfolio was initiated on 22 December 2026 to retrospectively docume
 - [Stakeholders and RACI](docs/04-stakeholders-raci.md)
 - [Process Models](docs/05-process-models.md)
 - [Traceability Matrix](docs/06-requirements-traceability.md)
+
+## Project management and knowledge base
+- [Jira backlog — ORDF](https://cagriunal.atlassian.net/browse/ORDF): eight epics and thirteen stories created.
+- [Confluence knowledge base](https://cagriunal.atlassian.net/wiki/spaces/BAP/pages/6881281/OrderFlow+Enterprise+Portfolio+Knowledge+Base): document index and governance.
+- [Project history](docs/07-project-history.md)
+
+Atlassian links may require authentication. Public documentation remains available in this repository.
