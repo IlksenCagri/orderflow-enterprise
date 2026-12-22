@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="https://example.org/orderflow">
+<bpmn:process id="Process" name="to-be" isExecutable="false">
+<bpmn:startEvent id="Start" name="Order received"><bpmn:outgoing>F0</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="Draft" name="Create draft"><bpmn:incoming>F0</bpmn:incoming><bpmn:outgoing>F1</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="Price" name="Calculate price"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="Submit" name="Validate and submit"><bpmn:incoming>F2</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="Risk" name="Evaluate exposure"><bpmn:incoming>F3</bpmn:incoming><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="Review" name="Review required?"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing><bpmn:outgoing>F9</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="Finance" name="Finance review"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F6</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="Resolved" name="Resolved?"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F7</bpmn:outgoing><bpmn:outgoing>F8</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="Approve" name="Authorized decision"><bpmn:incoming>F9</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="Decision" name="Approved?"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing><bpmn:outgoing>F12</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="Record" name="Record approval"><bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="Reject" name="Reject with reason"><bpmn:incoming>F8</bpmn:incoming><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F14</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="Audit" name="Audit and simulated notification"><bpmn:incoming>F13</bpmn:incoming><bpmn:incoming>F14</bpmn:incoming><bpmn:outgoing>F15</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:endEvent id="End" name="Searchable history"><bpmn:incoming>F15</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F0" sourceRef="Start" targetRef="Draft"/>
+<bpmn:sequenceFlow id="F1" sourceRef="Draft" targetRef="Price"/>
+<bpmn:sequenceFlow id="F2" sourceRef="Price" targetRef="Submit"/>
+<bpmn:sequenceFlow id="F3" sourceRef="Submit" targetRef="Risk"/>
+<bpmn:sequenceFlow id="F4" sourceRef="Risk" targetRef="Review"/>
+<bpmn:sequenceFlow id="F5" sourceRef="Review" targetRef="Finance" name="Yes"/>
+<bpmn:sequenceFlow id="F6" sourceRef="Finance" targetRef="Resolved"/>
+<bpmn:sequenceFlow id="F7" sourceRef="Resolved" targetRef="Risk" name="Yes"/>
+<bpmn:sequenceFlow id="F8" sourceRef="Resolved" targetRef="Reject" name="No"/>
+<bpmn:sequenceFlow id="F9" sourceRef="Review" targetRef="Approve" name="No"/>
+<bpmn:sequenceFlow id="F10" sourceRef="Approve" targetRef="Decision"/>
+<bpmn:sequenceFlow id="F11" sourceRef="Decision" targetRef="Record" name="Yes"/>
+<bpmn:sequenceFlow id="F12" sourceRef="Decision" targetRef="Reject" name="No"/>
+<bpmn:sequenceFlow id="F13" sourceRef="Record" targetRef="Audit"/>
+<bpmn:sequenceFlow id="F14" sourceRef="Reject" targetRef="Audit"/>
+<bpmn:sequenceFlow id="F15" sourceRef="Audit" targetRef="End"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="Process">
+<bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start"><dc:Bounds x="70" y="70" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Draft" bpmnElement="Draft"><dc:Bounds x="280" y="70" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Price" bpmnElement="Price"><dc:Bounds x="490" y="70" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Submit" bpmnElement="Submit"><dc:Bounds x="700" y="70" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Risk" bpmnElement="Risk"><dc:Bounds x="910" y="70" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Review" bpmnElement="Review" isMarkerVisible="true"><dc:Bounds x="70" y="240" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Finance" bpmnElement="Finance"><dc:Bounds x="280" y="240" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Resolved" bpmnElement="Resolved" isMarkerVisible="true"><dc:Bounds x="490" y="240" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Approve" bpmnElement="Approve"><dc:Bounds x="700" y="240" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Decision" bpmnElement="Decision" isMarkerVisible="true"><dc:Bounds x="910" y="240" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Record" bpmnElement="Record"><dc:Bounds x="70" y="410" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Reject" bpmnElement="Reject"><dc:Bounds x="280" y="410" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Audit" bpmnElement="Audit"><dc:Bounds x="490" y="410" width="150" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_End" bpmnElement="End"><dc:Bounds x="700" y="410" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Edge_F0" bpmnElement="F0"><di:waypoint x="106" y="88"/><di:waypoint x="280" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1"><di:waypoint x="430" y="110"/><di:waypoint x="490" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2"><di:waypoint x="640" y="110"/><di:waypoint x="700" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3"><di:waypoint x="850" y="110"/><di:waypoint x="910" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4"><di:waypoint x="1060" y="110"/><di:waypoint x="70" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5"><di:waypoint x="120" y="265"/><di:waypoint x="280" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6"><di:waypoint x="430" y="280"/><di:waypoint x="490" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7"><di:waypoint x="540" y="265"/><di:waypoint x="910" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F8" bpmnElement="F8"><di:waypoint x="540" y="265"/><di:waypoint x="280" y="450"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F9" bpmnElement="F9"><di:waypoint x="120" y="265"/><di:waypoint x="700" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10"><di:waypoint x="850" y="280"/><di:waypoint x="910" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11"><di:waypoint x="960" y="265"/><di:waypoint x="70" y="450"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12"><di:waypoint x="960" y="265"/><di:waypoint x="280" y="450"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13"><di:waypoint x="220" y="450"/><di:waypoint x="490" y="450"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14"><di:waypoint x="430" y="450"/><di:waypoint x="490" y="450"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_F15" bpmnElement="F15"><di:waypoint x="640" y="450"/><di:waypoint x="700" y="428"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
