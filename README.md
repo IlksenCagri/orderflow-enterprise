@@ -33,3 +33,14 @@ Order processing time, historical record retrieval time, pricing consistency and
 
 ## Data and confidentiality
 This public portfolio is intended as an independently developed demonstration using fictional organizations and synthetic data. No production deployment or measured business outcome is claimed for this demo. Employer source code, customer records, credentials and confidential commercial terms are excluded.
+
+## Project history
+The public portfolio was initiated on 22 December 2026 to retrospectively document business analysis experience and demonstrate an independently developed enterprise order management solution using synthetic data. Public documentation dates are not historical production milestones. See [Project History and Timeline](docs/07-project-history.md).
+
+## Project artifacts
+- [Project Charter](docs/01-project-charter.md)
+- [Business Requirements](docs/02-business-requirements.md)
+- [Functional Requirements](docs/03-functional-requirements.md)
+- [Stakeholders and RACI](docs/04-stakeholders-raci.md)
+- [Process Models](docs/05-process-models.md)
+- [Traceability Matrix](docs/06-requirements-traceability.md)
