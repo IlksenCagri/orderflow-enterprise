@@ -1,53 +1,48 @@
-# OrderFlow — Enterprise Order & Financial Risk Management System
-
+# OrderFlow Enterprise
 **Business Analysis & Digital Transformation Portfolio | Çağrı Ünal**
 
-Status: Portfolio under development.
+[Open the interactive demo](https://orderflow-enterprise-1q5k.onrender.com) · [Jira backlog](https://cagriunal.atlassian.net/browse/ORDF) · [Confluence knowledge base](https://cagriunal.atlassian.net/wiki/spaces/BAP/pages/6881281/OrderFlow+Enterprise+Portfolio+Knowledge+Base)
 
-## Business problem
-Distributed order intake, manual pricing, fragmented approval records and inconsistent commercial terms can increase processing time and operational risk.
+## Business problem and solution
+Fragmented spreadsheet order intake, manual pricing, separate financial checks and email approvals create rework and limited traceability. OrderFlow demonstrates a centralized order workflow with automated pricing, synthetic ERP exposure, role-based decisions, commercial terms, collaboration, audit and simulated notifications.
 
-## Proposed solution
-A centralized order management application with configurable pricing, financial exposure checks, role-based approvals, commercial terms management and searchable order history.
+## Try the demo
+Open the hosted application and use the displayed demo accounts. Explore order entry, approval, risk, terms and administration. Use fictional inputs only. Free hosting may cold-start; visitor records are temporary. No live ERP or SMTP connections are used.
 
-## Business analysis scope
-- Current-state and future-state process analysis
-- Stakeholder and requirements analysis
-- Functional and non-functional requirements
-- User stories and acceptance criteria
-- Requirements traceability and UAT planning
-- Risk assessment and benefits measurement
+## Evidence and status
+Public page opening and earlier prototype tests were user-reported. The documentation baseline is prepared; full deployed-revision UAT, security and performance verification remain open. See the test evidence and conditional closure report. Production rollout is separate.
 
-## Portfolio roadmap
-| Deliverable | Status |
-| --- | --- |
-| Project overview | Initial draft |
-| Business and functional requirements | Planned |
-| Process models and architecture | Planned |
-| Jira backlog and Confluence documentation | Planned |
-| Independent demo and synthetic dataset | Planned |
-| Test evidence and KPI evaluation | Planned |
+| Illustrative KPI | Baseline | Target |
+|---|---:|---:|
+| Order preparation | 10 min | 5 min |
+| Historical retrieval | 5 min | 1 min |
+Projected preparation savings: 110 hours/year under stated assumptions, not realized savings.
 
-## Illustrative success measures
-Order processing time, historical record retrieval time, pricing consistency and approval traceability. Targets and observed results will be distinguished in subsequent documentation.
+## Documentation index
+- [project charter](docs/01-project-charter.md)
+- [business requirements](docs/02-business-requirements.md)
+- [functional requirements](docs/03-functional-requirements.md)
+- [stakeholders raci](docs/04-stakeholders-raci.md)
+- [process models](docs/05-process-models.md)
+- [requirements traceability](docs/06-requirements-traceability.md)
+- [project history](docs/07-project-history.md)
+- [gap analysis](docs/08-gap-analysis.md)
+- [business rules catalogue](docs/09-business-rules-catalogue.md)
+- [decision tables](docs/10-decision-tables.md)
+- [solution architecture](docs/11-solution-architecture.md)
+- [data flow diagrams](docs/12-data-flow-diagrams.md)
+- [entity relationship diagram](docs/13-entity-relationship-diagram.md)
+- [risk register](docs/14-risk-register.md)
+- [uat test evidence](docs/15-uat-test-evidence.md)
+- [kpi benefits analysis](docs/16-kpi-benefits-analysis.md)
+- [change management plan](docs/17-change-management-plan.md)
+- [go live rollout plan](docs/18-go-live-rollout-plan.md)
+- [project closure report](docs/19-project-closure-report.md)
+- [AS-IS BPMN](docs/bpmn/as-is.bpmn)
+- [TO-BE BPMN](docs/bpmn/to-be.bpmn)
 
-## Data and confidentiality
-This public portfolio is intended as an independently developed demonstration using fictional organizations and synthetic data. No production deployment or measured business outcome is claimed for this demo. Employer source code, customer records, credentials and confidential commercial terms are excluded.
+## Implementation
+FastAPI, HTML/CSS/JavaScript, SQLite, synthetic ERP ledger and local mail outbox. The release is packaged in [OrderFlow_Final.zip](OrderFlow_Final.zip); the earlier Streamlit prototype is retained in demo/. Render extracts the release archive during build.
 
-## Project history
-The public portfolio was initiated on 22 December 2026 to retrospectively document business analysis experience and demonstrate an independently developed enterprise order management solution using synthetic data. Public documentation dates are not historical production milestones. See [Project History and Timeline](docs/07-project-history.md).
-
-## Project artifacts
-- [Project Charter](docs/01-project-charter.md)
-- [Business Requirements](docs/02-business-requirements.md)
-- [Functional Requirements](docs/03-functional-requirements.md)
-- [Stakeholders and RACI](docs/04-stakeholders-raci.md)
-- [Process Models](docs/05-process-models.md)
-- [Traceability Matrix](docs/06-requirements-traceability.md)
-
-## Project management and knowledge base
-- [Jira backlog — ORDF](https://cagriunal.atlassian.net/browse/ORDF): eight epics and thirteen stories created.
-- [Confluence knowledge base](https://cagriunal.atlassian.net/wiki/spaces/BAP/pages/6881281/OrderFlow+Enterprise+Portfolio+Knowledge+Base): document index and governance.
-- [Project history](docs/07-project-history.md)
-
-Atlassian links may require authentication. Public documentation remains available in this repository.
+## Governance
+Atlassian links may require authentication. Public documentation was prepared retrospectively beginning 22 December 2026; it is not a historical production audit trail. This independent demonstration excludes employer production data and credentials. No formal production sign-off or measured business outcome is claimed.
