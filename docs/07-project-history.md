@@ -5,12 +5,7 @@ The public OrderFlow portfolio was initiated on 22 December 2026 to retrospectiv
 
 The professional experience and public demonstration are distinct. The following professional milestones are approximate, self-reported and subject to verification against authorized records. They do not represent GitHub commit dates or Jira issue creation dates.
 
-| Period | Professional experience (self-reported) |
-|---|---|
-| November 2026 | Business needs and current-state analysis; requirements elicitation |
-| November–December 2026 | Solution design, development and iterative feedback |
-| December 2026 | Business-unit acceptance reported; formal evidence not published |
-| January–February 2027 | Planned production rollout, not completed or guaranteed |
+The original professional project involved discovery, iterative development and reported business-unit acceptance before the public portfolio was assembled. Its internal milestones and rollout schedule are intentionally omitted. Production acceptance evidence is not published.
 
 ## Public portfolio timeline
 - 22 December 2026: repository initialization, initial requirements and process documentation, Jira backlog creation.
