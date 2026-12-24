@@ -9,14 +9,17 @@ Fragmented spreadsheet order intake, manual pricing, separate financial checks a
 ## Try the demo
 Open the hosted application and use the displayed demo accounts. Explore order entry, approval, risk, terms and administration. Use fictional inputs only. Free hosting may cold-start; visitor records are temporary. No live ERP or SMTP connections are used.
 
+## Analysis approach
+The original professional work preceded this independently implemented synthetic portfolio. The repository and Jira records were assembled retrospectively; their creation dates do not represent the original project timeline. Discovery examined email workflows, spreadsheet calculations and ERP financial checks; requirements were derived from operational friction and refined through reported user feedback. A single role-oriented interface was designed to simplify adoption.
+
 ## Evidence and status
 Public page opening and earlier prototype tests were user-reported. The documentation baseline is prepared; full deployed-revision UAT, security and performance verification remain open. See the test evidence and conditional closure report. Production rollout is separate.
 
-| Illustrative KPI | Baseline | Target |
+| Reported preliminary comparative test | Manual | Portal |
 |---|---:|---:|
 | Order preparation | 10 min | 5 min |
 | Historical retrieval | 5 min | 1 min |
-Projected preparation savings: 110 hours/year under stated assumptions, not realized savings.
+Timing results are project-owner-reported; raw logs and sample size are not independently available. Projected preparation savings: 110 hours/year under an illustrative workload, not realized savings.
 
 ## Documentation index
 - [project charter](docs/01-project-charter.md)
@@ -40,6 +43,10 @@ Projected preparation savings: 110 hours/year under stated assumptions, not real
 - [project closure report](docs/19-project-closure-report.md)
 - [AS-IS BPMN](docs/bpmn/as-is.bpmn)
 - [TO-BE BPMN](docs/bpmn/to-be.bpmn)
+
+- [Business analysis methodology](docs/20-business-analysis-methodology.md)
+- [Requirements elicitation and discovery](docs/21-requirements-elicitation-discovery.md)
+- [Security and internal control framework](docs/22-security-internal-control-framework.md)
 
 ## Implementation
 FastAPI, HTML/CSS/JavaScript, SQLite, synthetic ERP ledger and local mail outbox. The release is packaged in [OrderFlow_Final.zip](OrderFlow_Final.zip); the earlier Streamlit prototype is retained in demo/. Render extracts the release archive during build.
