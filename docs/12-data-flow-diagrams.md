@@ -1,5 +1,5 @@
 # Data Flow Diagrams
-Version 1.0 | 23 December 2026 | Logical DFDs derived from demo source
+Version 1.1 | 25 December 2026 | Logical DFDs derived from demo source
 
 ## Level 0 — Context
 ```mermaid
@@ -20,11 +20,11 @@ ERP and outbox are internal simulated stores, not external live systems.
 flowchart TD
  U[Demo users] -->|Credentials| P1((1 Authenticate))
  P1 <-->|Session identity| S1[(D1 Session registry)]
- U -->|Order inputs| P2((2 Price and submit))
- P2 -->|Read terms and exposure| S2[(D2 Customers)]
+ U -->|Order inputs| P2((2 Validate draft, price and submit))
+ P2 -->|Read exposure and approved terms| S2[(D2 Customers)]
  S2 -->|Cached financial data| P2
  S3[(D3 Orders)] -->|Reservations| P2
- P2 -->|Order snapshot| S3
+ P2 -->|Draft and submitted snapshot| S3
  U -->|Review or approval| P3((3 Workflow))
  S3 -->|Current order| P3
  P3 -->|State and reason| S3
@@ -35,9 +35,9 @@ flowchart TD
  S5[(D5 Synthetic ledger)] -->|SQL aggregates| P5
  P5 -->|Credit debt checks| S2
  P5 -->|Refresh timestamp| S6[(D6 Settings)]
- P2 -->|Event| P6((6 Audit and notifications))
- P3 -->|Event| P6
- P4 -->|Event| P6
+ P2 -->|Structured event| P6((6 Audit and notifications))
+ P3 -->|Structured event| P6
+ P4 -->|Structured event| P6
  P6 --> S7[(D7 Audit)]
  P6 --> S8[(D8 Mail outbox)]
  U -->|Messages and TXT documents| P7((7 Collaboration))
@@ -48,4 +48,4 @@ flowchart TD
  P8 <-->|Read or restore| S3
 ```
 
-Backup includes customers, orders, terms, mail, messages, attachments and settings; excludes audit and synthetic ledger. All stores are visitor-specific except the process-wide session registry. The diagram uses Mermaid as a logical representation rather than a formal Yourdon or Gane-Sarson notation. Authentication checks apply to protected flows; arrows are simplified for readability.
+Backup includes customers, orders, terms, mail, messages, attachments and settings; excludes audit and synthetic ledger. All stores are visitor-specific except the process-wide session registry. The diagram uses Mermaid as a logical representation rather than a formal Yourdon or Gane-Sarson notation. Authentication checks apply to protected flows; operators have owner-scoped records including outbox. ERP refresh is Analyst/Administrator only. Arrows are simplified for readability.

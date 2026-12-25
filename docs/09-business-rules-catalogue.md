@@ -1,5 +1,5 @@
 # Business Rules Catalogue
-Version 1.0 | Proposed portfolio baseline | 23 December 2026
+Version 1.1 | Independent demo baseline | 25 December 2026
 
 These rules refine BRD/FRD requirements for the independent synthetic demonstration. They are design requirements, not a certification of deployed behavior or confidential employer policies.
 
@@ -23,7 +23,7 @@ These rules refine BRD/FRD requirements for the independent synthetic demonstrat
 | RULE-16 | Isolation | Visitor workspaces must not expose or modify other visitors' records. | NFR-01, NFR-02 / TC-14, TC-15 |
 
 ## Open decisions
-Exact formula ordering, currency and decimal rounding, freshness threshold, credit reservation lifecycle, exception authority and retention policy require implementation verification and stakeholder validation. No confidential commercial rates are included.
+Demo assumptions: currency units (CU); unit price = reference minor units × (1 + markup/10,000) × 1.20 × (1 + financing/10,000), half-up, then multiply by whole quantity. Credit is shared by fictional advisor group; Submitted, Approved, Intelligence Review and Held reserve. Draft and withdrawn/rejected do not reserve; archive does not release approved exposure. Snapshot freshness is 15 minutes; release rules require production validation. Explicit version captured at submission; superseded versions retained. Visitor sessions expire after one hour; no employer terms included. See [test status](15-uat-test-evidence.md).
 
 ## Governance
 Proposed changes require impact analysis, updated acceptance criteria, traceability and regression testing. Rule owners: finance for risk, commercial owner for pricing and terms, process owner for workflow, system owner for access and audit. These are illustrative roles, not actual named stakeholders.

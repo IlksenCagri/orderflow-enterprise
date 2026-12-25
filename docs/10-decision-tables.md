@@ -1,5 +1,5 @@
 # Decision Tables
-Version 1.0 | Proposed portfolio baseline | 23 December 2026
+Version 1.1 | Demo requirements baseline | 25 December 2026
 
 Tables specify intended behavior, not verified live implementation. Evaluate rows top-down; first matching row applies. A dash means irrelevant.
 
@@ -57,7 +57,7 @@ RULE-08, 12–14, 16; NFR-01–02.
 | Administer demo data | Deny | Deny | Deny | Allow |
 | Access another visitor workspace | Deny | Deny | Deny | Deny |
 
-Scoped means access requires an explicit server-side assignment or permission. This is a proposed least-privilege matrix; actual demo permissions require endpoint-level verification.
+Scoped means permission within the isolated fictional review workspace. Operator ownership is enforced for orders, messages, attachments and outbox; Analyst/Approver/Administrator have shared review visibility rather than production assignment-based permissions. ERP refresh is allowed for Analyst and Administrator only. See the [actual control framework](22-security-internal-control-framework.md).
 
 ## Validation
-Use positive, negative, boundary, duplicate-request and cross-session tests. Link results to TC-01–12 and TC-14–17. No test execution is claimed in this document.
+Use positive, negative, boundary, duplicate-request and cross-session tests. Link results to TC-01–12 and TC-14–17. Execution evidence is tracked separately in [the test matrix](15-uat-test-evidence.md).

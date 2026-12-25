@@ -1,55 +1,47 @@
 # OrderFlow Enterprise
-**Business Analysis & Digital Transformation Portfolio | Çağrı Ünal**
+**Business analysis case study · Order management and financial controls · Çağrı Ünal**
 
-[Open the interactive demo](https://orderflow-enterprise-1q5k.onrender.com) · [Jira backlog](https://cagriunal.atlassian.net/browse/ORDF) · [Confluence knowledge base](https://cagriunal.atlassian.net/wiki/spaces/BAP/pages/6881281/OrderFlow+Enterprise+Portfolio+Knowledge+Base)
+[Explore the live demo](https://orderflow-enterprise-1q5k.onrender.com) · [Requirements and test evidence](docs/06-requirements-traceability.md) · [Delivery backlog](docs/23-delivery-backlog.md)
 
-## Business problem and solution
-Fragmented spreadsheet order intake, manual pricing, separate financial checks and email approvals create rework and limited traceability. OrderFlow demonstrates a centralized order workflow with automated pricing, synthetic ERP exposure, role-based decisions, commercial terms, collaboration, audit and simulated notifications.
+## Business problem
+An order request handled through email, spreadsheets and separate financial checks creates repeated data entry, inconsistent calculations and fragmented approval history. This independent case study reconstructs that problem using fictional customers and synthetic data.
+
+## Analysis and solution
+- Map current and target processes, stakeholder responsibilities and gaps.
+- Translate needs into 8 business requirements, 13 functional requirements, business rules and acceptance tests.
+- Demonstrate a controlled draft-to-approval workflow, versioned pricing, financial exposure checks, exception review, decision history and simulated notifications.
+- Evaluate implementation against the traceability matrix and maintain residual risks rather than claim unsupported production results.
 
 ## Try the demo
-Open the hosted application and use the displayed demo accounts. Explore order entry, approval, risk, terms and administration. Use fictional inputs only. Free hosting may cold-start; visitor records are temporary. No live ERP or SMTP connections are used.
+1. Select **Operator**, create a draft, then submit it from **Order History**.
+2. Select **Approver** to approve an eligible order; **Analyst** reviews exceptions and refreshes the synthetic ERP snapshot.
+3. Inspect **Risk Center**, **Commercial Terms**, **Mail Outbox** and **Audit Log** (Administrator).
 
-## Analysis approach
-The original professional work preceded this independently implemented synthetic portfolio. The repository and Jira records were assembled retrospectively; their creation dates do not represent the original project timeline. Discovery examined email workflows, spreadsheet calculations and ERP financial checks; requirements were derived from operational friction and refined through reported user feedback. A single role-oriented interface was designed to simplify adoption.
+The public roles are intentionally switchable within your isolated visitor workspace. Fictional data only; no production ERP, SMTP or employer data. The free host may take time to wake up and sessions are temporary.
 
-## Evidence and status
-Public page opening and earlier prototype tests were user-reported. The documentation baseline is prepared; full deployed-revision UAT, security and performance verification remain open. See the test evidence and conditional closure report. Production rollout is separate.
+## Verification and benefits
+The 1.1 demo includes a reproducible 11-test backend regression suite covering validation, pricing, snapshots, freshness, approvals, duplicate requests, ownership, attachments and recovery. See [test evidence](docs/15-uat-test-evidence.md) for exact coverage and limitations. Automated backend tests are not formal user acceptance or a production security certification.
 
-| Reported preliminary comparative test | Manual | Portal |
-|---|---:|---:|
-| Order preparation | 10 min | 5 min |
-| Historical retrieval | 5 min | 1 min |
-Timing results are project-owner-reported; raw logs and sample size are not independently available. Projected preparation savings: 110 hours/year under an illustrative workload, not realized savings.
+A controlled benefits evaluation is still open. The historical 10→5 minute preparation and 5→1 minute retrieval figures have no retained raw timing logs or sample size; they are illustrative planning scenarios here, not independently measured outcomes. The 110 hours/year figure is a scenario projection. See [KPI method](docs/16-kpi-benefits-analysis.md).
 
-## Documentation index
-- [project charter](docs/01-project-charter.md)
-- [business requirements](docs/02-business-requirements.md)
-- [functional requirements](docs/03-functional-requirements.md)
-- [stakeholders raci](docs/04-stakeholders-raci.md)
-- [process models](docs/05-process-models.md)
-- [requirements traceability](docs/06-requirements-traceability.md)
-- [project history](docs/07-project-history.md)
-- [gap analysis](docs/08-gap-analysis.md)
-- [business rules catalogue](docs/09-business-rules-catalogue.md)
-- [decision tables](docs/10-decision-tables.md)
-- [solution architecture](docs/11-solution-architecture.md)
-- [data flow diagrams](docs/12-data-flow-diagrams.md)
-- [entity relationship diagram](docs/13-entity-relationship-diagram.md)
-- [risk register](docs/14-risk-register.md)
-- [uat test evidence](docs/15-uat-test-evidence.md)
-- [kpi benefits analysis](docs/16-kpi-benefits-analysis.md)
-- [change management plan](docs/17-change-management-plan.md)
-- [go live rollout plan](docs/18-go-live-rollout-plan.md)
-- [project closure report](docs/19-project-closure-report.md)
-- [AS-IS BPMN](docs/bpmn/as-is.bpmn)
-- [TO-BE BPMN](docs/bpmn/to-be.bpmn)
+## Documentation
+| Analysis area | Deliverables |
+|---|---|
+| Initiation and discovery | [Charter](docs/01-project-charter.md) · [Business requirements](docs/02-business-requirements.md) · [Stakeholders and RACI](docs/04-stakeholders-raci.md) · [Project history](docs/07-project-history.md) · [Methodology](docs/20-business-analysis-methodology.md) · [Elicitation](docs/21-requirements-elicitation-discovery.md) |
+| Process and requirements | [Functional requirements](docs/03-functional-requirements.md) · [Process models](docs/05-process-models.md) · [Gap analysis](docs/08-gap-analysis.md) · [Rules catalogue](docs/09-business-rules-catalogue.md) · [Decision tables](docs/10-decision-tables.md) |
+| Solution and controls | [Architecture](docs/11-solution-architecture.md) · [Data flows](docs/12-data-flow-diagrams.md) · [ERD and dictionary](docs/13-entity-relationship-diagram.md) · [Risk register](docs/14-risk-register.md) · [Control framework](docs/22-security-internal-control-framework.md) |
+| Verification and delivery | [Traceability](docs/06-requirements-traceability.md) · [Test evidence](docs/15-uat-test-evidence.md) · [Benefits analysis](docs/16-kpi-benefits-analysis.md) · [Change plan](docs/17-change-management-plan.md) · [Rollout plan](docs/18-go-live-rollout-plan.md) · [Conditional closure](docs/19-project-closure-report.md) · [Public backlog](docs/23-delivery-backlog.md) |
+| Descriptive BPMN 2.0 models | [AS-IS](docs/bpmn/as-is.bpmn) · [TO-BE](docs/bpmn/to-be.bpmn) |
 
-- [Business analysis methodology](docs/20-business-analysis-methodology.md)
-- [Requirements elicitation and discovery](docs/21-requirements-elicitation-discovery.md)
-- [Security and internal control framework](docs/22-security-internal-control-framework.md)
+## Implementation and local run
+FastAPI, HTML/CSS/JavaScript, SQLite, synthetic ERP ledger and local mail outbox. Readable [application source](enterprise/) is included; the deployment archive [OrderFlow_Final.zip](OrderFlow_Final.zip) contains the same files. The earlier Streamlit prototype is retained in [demo/](demo/) and has a separate scope.
 
-## Implementation
-FastAPI, HTML/CSS/JavaScript, SQLite, synthetic ERP ledger and local mail outbox. The release is packaged in [OrderFlow_Final.zip](OrderFlow_Final.zip); the earlier Streamlit prototype is retained in demo/. Render extracts the release archive during build.
+```sh
+cd enterprise
+python -m pip install -r requirements.txt
+python -m unittest -v test_app
+python -m uvicorn app:app --host 127.0.0.1 --port 8503
+```
 
 ## Governance
-Atlassian links may require authentication. Public documentation was prepared retrospectively beginning 22 December 2026; it is not a historical production audit trail. This independent demonstration excludes employer production data and credentials. No formal production sign-off or measured business outcome is claimed.
+The public portfolio was assembled retrospectively beginning 22 December 2026. It is an independent demonstration, not a historical production audit trail or a representation of employer systems. Jira and Confluence are managed separately and require sign-in; the public backlog and documentation in this repository provide the reviewer-facing record without access to private workspace material. No production sign-off, realized savings or unrestricted reuse license is asserted.

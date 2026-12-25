@@ -1,0 +1,17 @@
+25 December 2026 — local FastAPI TestClient; Python 3.12. Existing Starlette/httpx deprecation warning observed (non-failing).
+test_tc01_drafts_and_validation (test_app.DemoTests.test_tc01_drafts_and_validation) ... ok
+test_tc02_independent_reference_prices (test_app.DemoTests.test_tc02_independent_reference_prices) ... ok
+test_tc03_tc09_terms_and_snapshots (test_app.DemoTests.test_tc03_tc09_terms_and_snapshots) ... ok
+test_tc04_tc05_risk_refresh_and_staleness (test_app.DemoTests.test_tc04_tc05_risk_refresh_and_staleness) ... ok
+test_tc05_stale_at_approval (test_app.DemoTests.test_tc05_stale_at_approval) ... ok
+test_tc06_tc08_tc16_duplicate_and_withdraw (test_app.DemoTests.test_tc06_tc08_tc16_duplicate_and_withdraw) ... ok
+test_tc07_approval_and_rejection (test_app.DemoTests.test_tc07_approval_and_rejection) ... ok
+test_tc10_tc17_structured_audit (test_app.DemoTests.test_tc10_tc17_structured_audit) ... ok
+test_tc11_tc12_tc14_tc19_owner_scope_and_attachment (test_app.DemoTests.test_tc11_tc12_tc14_tc19_owner_scope_and_attachment) ... ok
+test_tc16_parallel_duplicate_requests (test_app.DemoTests.test_tc16_parallel_duplicate_requests) ... ok
+test_tc20_backup_recovery_and_fk (test_app.DemoTests.test_tc20_backup_recovery_and_fk) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.994s
+
+OK

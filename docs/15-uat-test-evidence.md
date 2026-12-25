@@ -1,37 +1,32 @@
-# UAT Plan and Test Evidence
-23 December 2026 | Independent public demo
-Purpose: validate requirements against the released demonstration. This is not employer production UAT or formal sign-off.
+# Acceptance Test Plan and Evidence
+25 December 2026 | Demo 1.1 local regression
 
-## Evidence already reported
-- Earlier v2 prototype: user reported all seven manual scenarios passed (order creation, pricing, limit calculation, approval, history, audit and role-based UI restriction). Exact inputs and screenshots for each case were not retained here.
-- Final package: earlier development conversation reported an automated API scenario passed for pricing, authorization, ownership, attachments, approval, mail, ERP refresh, restore and session isolation. Raw test output and exact revision have not been independently recovered in this documentation pass. A SQLite resource-management warning was reported.
-- Public Render URL: user screenshot confirmed the page opened. This is availability evidence only, not end-to-end UAT.
+The independent portfolio is not an employer UAT record. Results below refer to the checked-in Python test suite executed locally, not to formal stakeholder acceptance.
 
-## Acceptance test matrix
-All rows below require fresh execution against the deployed revision. Known design gaps are not marked PASS.
+**Execution:** `cd enterprise && python -m unittest -v test_app`. 11 tests passed on the revised synthetic demo. Raw test names/results are in [TEST_RESULTS.txt](../enterprise/TEST_RESULTS.txt) and procedures are in [test_app.py](../enterprise/test_app.py). Frontend JavaScript syntax also checked with Node. Tests use a local FastAPI TestClient, isolated SQLite workspaces, fictional accounts and no external integrations.
 
-| ID | Scenario / procedure | Expected result | Current evidence status |
-|---|---|---|---|
-| TC-01 | Enter valid order; repeat with zero quantity | Valid draft created; invalid input rejected | Gap: direct submission rather than persisted draft |
-| TC-02 | Calculate cash and financed prices against independent reference | Exact documented rounding and total | Prior reported API pass; retest |
-| TC-03 | Submit order then approve changed terms | Historical snapshot unchanged | Partial: explicit terms version missing |
-| TC-04 | Refresh synthetic ERP; reconcile group exposure | Correct credit, debt, checks and reservations | Prior reported refresh pass; reconciliation pending |
-| TC-05 | Submit above available credit and with stale data | Review required in both cases | Gap: stale-data routing missing |
-| TC-06 | Submit valid order | Eligible state transition | Retest |
-| TC-07 | Attempt operator approval, then approver decision; reject without reason | Unauthorized action denied; valid decision recorded; reason required | Prior reported authorization pass; retest |
-| TC-08 | Withdraw pending order twice | Reservation released exactly once | Not run |
-| TC-09 | Propose terms; compare price before and after approval | Only approved terms affect new price | Not run |
-| TC-10 | Reconstruct order lifecycle from audit | Actor, timestamp, action and entity traceable | Partial: textual entity references |
-| TC-11 | Search own and other operator orders | Authorized matching results only | Prior reported ownership pass; retest |
-| TC-12 | Trigger notification and inspect outbox | Correct simulated message; no external delivery | Prior reported pass; retest |
-| TC-13 | Capture and export task timings | Anonymized timing evidence | Not verified |
-| TC-14 | Attempt protected endpoints with wrong role and other session | Denied; no data leakage | Prior reported pass; retest |
-| TC-15 | Inspect fixtures, configuration and outbound integrations | Synthetic data only; no production credentials | Review pending |
-| TC-16 | Concurrent and repeated state changes | No duplicate reservations or inconsistent states | Not run |
-| TC-17 | Attempt ordinary-user audit modification | Denied | Not run |
-| TC-18 | Search 10,000 synthetic records | Under two seconds in documented environment | Not run |
-| TC-19 | Upload TXT, attempt oversized file and unauthorized download | Limits and ownership enforced | Prior reported attachment pass; retest |
-| TC-20 | Backup, modify records, restore and reconcile | Documented backup scope restored; exclusions disclosed | Prior reported restore pass; retest |
+| ID | Procedure / expected result | Observed result |
+|---|---|---|
+| TC-01 | Valid customer/product/quantity/payment creates unique draft; invalid fields rejected | Pass: draft no reservation; zero, malformed, missing fields and invalid product/customer rejected |
+| TC-02 | Compare cash and financed quotes with independent reference (20.00 CU base, 5% markup, 20% tax) | Pass: unit 25.20 cash, 25.83 30-day, 26.15 45-day, 26.46 60-day, 25.96 card |
+| TC-03 | Submit order; then approve changed terms | Pass: submitted price and version unchanged; new submission uses active revision |
+| TC-04 | Reconcile group exposure and refresh synthetic ERP | Pass (API): Northstar 115,000.00 CU before reservation, timestamp/freshness available; analyst refresh |
+| TC-05 | Above limit / old snapshot routes to review; stale approval routed to review | Pass: stale and insufficient submissions; stale approval; analyst resolution after refresh |
+| TC-06 | Submit valid draft | Pass; repeated submit rejected |
+| TC-07 | Wrong-role approval, approved decision, repeated approval, rejection without/with reason | Pass |
+| TC-08 | Withdraw pending order twice | Pass: once only; reservation returned |
+| TC-09 | Propose terms, check pending/approved version; invalid customer | Pass: pending unchanged, authorized activation, missing customer rejected |
+| TC-10 | Inspect audit actor, timestamp, action, entity ID | Pass (API) |
+| TC-11 | Retrieve and filter history; attempt other operator records | Partial: owner scope confirmed by API; browser filter needs retest |
+| TC-12 | Generate notification in local outbox; no external connection | Pass (API/source); operator ownership scoped |
+| TC-13 | Capture/export anonymized task timing | Not implemented |
+| TC-14 | Wrong-role and other visitor records denied | Pass for selected negative cases; broader security review open |
+| TC-15 | Review fixtures, configuration and outbound adapters | Targeted source/package inspection; not a full security or employer authorization audit |
+| TC-16 | Parallel same-request drafts/submissions; duplicate reservations prevented | Pass for two simultaneous identical requests and repeated transition |
+| TC-17 | Ordinary user cannot access/administer audit | Pass for tested role and unsupported modification |
+| TC-18 | Search 10,000 records under 2 seconds | Not run |
+| TC-19 | TXT acceptance, invalid type/encoding, another owner/visitor retrieval | Pass for tested cases; size/count boundaries not exhaustively tested |
+| TC-20 | Backup, archive, restore and check foreign keys | Pass locally; audit preserved, synthetic ledger excluded |
 
-## Execution and sign-off
-Record revision, URL, timestamp, tester, input, expected/actual output, evidence reference, status (Pass/Fail/Blocked/Not run), defect ID and retest result. Use synthetic data only. Entry: deployed revision and agreed test baseline. Exit: mandatory tests passed or explicitly accepted exceptions; no unresolved critical security defects. Formal production acceptance and portfolio demonstration acceptance are separate decisions. No new execution or sign-off is claimed by this document.
+## Release and residual work
+The live predecessor was smoke-tested on 25 December: a 100 × 25.20 CU order was submitted and approved. The revised code's release must be verified after deployment. Full browser/UAT coverage, performance and formal production sign-off remain separate. No KPI benchmark or production acceptance is inferred from these tests.

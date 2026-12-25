@@ -1,5 +1,5 @@
 # Functional Requirements Document
-Version 0.1 | Draft for validation
+25 December 2026 | Requirements baseline with demo 1.1 verification
 
 | ID | Parent | Functional requirement | Acceptance criterion |
 |---|---|---|---|
@@ -18,15 +18,14 @@ Version 0.1 | Draft for validation
 | FR-13 | BR-08 | Capture task timing for evaluation | Export anonymized test timing records |
 
 ## Proposed state model
-Draft -> Submitted -> Approved / Rejected / Review Required / Withdrawn.
-Review Required -> Submitted or Rejected following authorized review. Final states cannot be silently edited.
+Draft → Submitted or Intelligence Review → Approved / Rejected / Held / Withdrawn. Analyst may resolve Intelligence Review or Held to Submitted only with fresh sufficient exposure; authorized approver may reject. Approver routes stale/insufficient Submitted records to review. Pending or draft records can be withdrawn by their owner. Final states cannot be silently edited.
 
 ## Non-functional requirements
 - NFR-01: Server-side role authorization on every protected action.
-- NFR-02: No credentials or real customer data in repository.
+- NFR-02: No production credentials or real customer data in repository; public demo account strings are intentional.
 - NFR-03: Atomic state and reservation updates; repeated requests must not duplicate reservations.
 - NFR-04: Audit history protected against ordinary user edits.
 - NFR-05: Proposed search response target under two seconds on 10,000 synthetic records in a documented test environment.
 
 ## Open design decisions
-Pricing formula, decimal rounding, limit calculation, review thresholds and retention period remain to be specified and tested. No production integration is implied.
+Demo decisions: CU, half-up minor-unit pricing; 15-minute synthetic exposure freshness; group credit less debt, checks and reservations; fixed one-hour ephemeral session. See [rules](09-business-rules-catalogue.md), [traceability](06-requirements-traceability.md) and [tests](15-uat-test-evidence.md). FR-13 timing export and NFR-05 performance remain open. No production integration or real tax policy is implied.

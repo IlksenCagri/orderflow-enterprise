@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OrderFlow Enterprise</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#18283d;font:15px system-ui}aside{position:fixed;inset:0 auto 0 0;width:235px;background:#14243b;color:white;padding:24px 16px}aside h2{margin:0}aside small{color:#a9bcd5}nav{margin-top:30px}nav button{display:block;width:100%;text-align:left;background:none;color:#cbd9eb;margin:5px 0}nav button.active,nav button:hover{background:#28496d;color:white}main{margin-left:235px;padding:28px;max-width:1500px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:28px;margin:10px 0}h2{font-size:19px}button,select,input,textarea{font:inherit;border:1px solid #c8d4e1;border-radius:7px;padding:10px}button{cursor:pointer;background:#245da0;color:white;border:0}button.secondary{background:#e5edf7;color:#20446d}section{background:white;border:1px solid #dce5ef;border-radius:12px;padding:20px;margin:16px 0;overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.metric{background:white;padding:18px;border:1px solid #dce5ef;border-radius:10px}.metric strong{display:block;font-size:27px;margin-top:8px}.muted{color:#60758c}.tag{background:#e1edf9;color:#245da0;padding:5px 9px;border-radius:5px;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:11px;text-align:left;border-bottom:1px solid #e2e8f0}th{color:#60758c}label{display:block;margin:12px 0}label input,label select,label textarea{display:block;width:100%;margin-top:5px}pre{white-space:pre-wrap;background:#eef3f8;padding:14px;border-radius:8px}#notice{color:#9b341f} .actions{display:flex;gap:7px;flex-wrap:wrap} @media(max-width:700px){aside{position:static;width:auto}main{margin:0;padding:14px}nav{display:flex;flex-wrap:wrap}nav button{width:auto}header{flex-wrap:wrap}}
+button:disabled{opacity:.48;cursor:not-allowed}#notice:empty{display:none}#notice.ok{color:#176d55}#notice.error{color:#9b341f}#notice{padding:9px 0}.amount{font-variant-numeric:tabular-nums}.badge{padding:3px 8px;border-radius:6px;background:#e7eef7;font-size:12px;white-space:nowrap}.badge.Approved{background:#ddf5e5;color:#16653e}.badge.Draft{background:#e9e9eb;color:#535c69}.badge.Intelligence,.badge.Held{background:#fff0db;color:#925322}nav button:focus-visible,button:focus-visible{outline:2px solid #148b9a;outline-offset:2px}aside{overflow:auto}
+</style></head><body><aside><h2>OrderFlow</h2><small>ENTERPRISE · PORTFOLIO</small><nav id="nav"></nav></aside><main><header><div><span class="tag">SYNTHETIC ENVIRONMENT</span><h1 id="title">Dashboard</h1></div><div><select aria-label="Demo role" id="role" onchange="switchRole()"><option value="operator">Operator</option><option value="operator2">Operator 2</option><option value="approver">Approver</option><option value="analyst">Analyst</option><option value="admin">Administrator</option></select> <button class="secondary" onclick="start()">New demo session</button></div></header><p class="muted">Independent demonstration of an enterprise order portal. Fictional data only. No live ERP, company records or external email. Amounts are illustrative currency units (CU).</p><p id="notice" role="status" aria-live="polite"></p><div id="content"></div></main><script>
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = x => (x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const payments = {'Cash':0,'30 days':250,'45 days':375,'60 days':500,'Credit card':300};
+const pages = ['Dashboard','New Order','Order History','Risk Center','Approvals','Intelligence Review','Commercial Terms','Integration Center','Mail Outbox','Audit Log','Data Administration'];
+let S, page='Dashboard', busy=false, draftId=crypto.randomUUID();
+function notice(message,error=false){$('notice').textContent=message;$('notice').className=error?'error':'ok'}
+async function api(url,p){
+  let r=await fetch('/api/'+url,p===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+  const v=await r.json();
+  if(!r.ok)throw Error(typeof v.detail==='string'?v.detail:'Invalid request');
+  return v;
+}
+async function load(){S=await api('state');$('role').value=S.user;render()}
+async function start(){try{await api('start',{});$('role').value='operator';page='Dashboard';draftId=crypto.randomUUID();await switchRole();notice('New isolated demo session.')}catch(e){notice(e.message,true)}}
+async function switchRole(){if(busy)return;busy=true;try{await api('role',{username:$('role').value,password:$('role').value+'-demo'});await load();notice('');}catch(e){notice(e.message,true)}finally{busy=false}}
+async function act(action,p={}){
+  if(busy)return; busy=true;
+  const buttons=Array.from(document.querySelectorAll('#content button'));const disabled=buttons.map(b=>b.disabled);buttons.forEach(b=>b.disabled=true);
+  try{
+    const v=await api('action',{action,...p});
+    if(action==='draft'){page='Order History';draftId=crypto.randomUUID();}
+    await load();notice(v.message || (v.status?'Order '+v.id+': '+v.status:'Action recorded successfully.'));
+  }catch(e){notice(e.message,true);buttons.forEach((b,i)=>b.disabled=disabled[i]);}
+  finally{busy=false}
+}
+function go(p){if(busy)return;page=p;notice('');render()}
+function table(headers,rs){
+  return '<table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+
+    (rs.length?rs.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="muted">No records in this view.</td></tr>')+'</tbody></table>';
+}
+function opts(){return S.customers.map(c=>'<option value="'+c.id+'">'+esc(c.advisor)+' / '+esc(c.name)+'</option>').join('')}
+function btn(a,i,label){return '<button onclick="act(\''+a+'\',{id:'+i+',note:document.getElementById(\'note\')?.value||\'\'})">'+esc(label)+'</button>'}
+function badge(status){return '<span class="badge '+esc(status.split(' ')[0])+'">'+esc(status)+'</span>'}
+function orders(os,actions){return table(['Order','Customer','Product','Quantity','Unit (CU)','Total (CU)','Status','Actions'],os.map(o=>[o.id,esc(o.name),esc(o.product),o.qty,money(o.price),money(o.total),badge(o.status),'<div class="actions">'+actions(o)+'</div>']))}
+function minor(v){if(!/^\d+(\.\d{1,2})?$/.test(v))return NaN;const [a,b='']=v.split('.');return Number(a)*100+Number((b+'00').slice(0,2))}
+function quote(){
+  const c=S.customers.find(c=>c.id==+$('customer').value);
+  const base=minor($('base').value), qty=Number($('qty').value), finance=payments[$('payment').value];
+  if(!Number.isInteger(base)||base<1||base>1000000||!Number.isInteger(qty)||qty<1||qty>1000000){$('quote').textContent='Enter a valid whole quantity and price (up to two decimals).';$('saveDraft').disabled=true;return}
+  const numerator=BigInt(base)*BigInt(10000+c.markup)*12000n*BigInt(10000+finance);
+  const denominator=10000n**3n;
+  const unit=Number((numerator+denominator/2n)/denominator);
+  $('quote').textContent='Unit '+money(unit)+' CU · Total '+money(unit*qty)+' CU · Group available '+money(c.available)+' CU'+(c.fresh?'':' · Snapshot stale: review required');
+  $('saveDraft').disabled=S.role!=='Operator';
+}
+function newDraft(){act('draft',{customer:+$('customer').value,product:$('product').value,qty:+$('qty').value,base:minor($('base').value),payment:$('payment').value,note:$('note').value,request_id:draftId})}
+function render(){
+  $('nav').innerHTML=pages.map(p=>'<button class="'+(p===page?'active':'')+'" onclick="go(\''+p+'\')">'+esc(p)+'</button>').join('');
+  $('title').textContent=page;
+  let h='',r=S.role,os=S.orders.filter(o=>!o.archived);
+  const sec=(t,b)=>'<section><h2>'+esc(t)+'</h2>'+b+'</section>';
+  const note='<label>Reason / message<textarea maxlength="1000" id="note"></textarea></label>';
+  if(page==='Dashboard'){
+    h='<div class="cards">'+[['Orders',os.length],['Drafts',os.filter(o=>o.status==='Draft').length],['Pending',os.filter(o=>o.status==='Submitted').length],['Approved',os.filter(o=>o.status==='Approved').length],['Risk review',os.filter(o=>['Held','Intelligence Review'].includes(o.status)).length]].map(([a,b])=>'<div class="metric">'+a+'<strong>'+b+'</strong></div>').join('')+'</div>'+sec('Recent orders',orders(os.slice(0,8),()=>''))+sec('Explore the workflow','Create a draft as Operator, submit it from Order History, review exceptions as Analyst, approve as Approver and inspect the audit trail as Administrator. Public demo roles share only your isolated visitor workspace.');
+  }else if(page==='New Order'){
+    h=sec('Order request',`<label>Advisor / customer<select id="customer" onchange="quote()">${opts()}</select></label>
+    <label>Product<select id="product">${S.products.map(p=>'<option>'+esc(p)+'</option>').join('')}</select></label>
+    <label>Quantity<input id="qty" type="number" min="1" max="1000000" step="1" value="100" oninput="quote()"></label>
+    <label>Reference unit price (CU)<input id="base" type="number" min="0.01" max="10000" step="0.01" value="20" oninput="quote()"></label>
+    <label>Payment<select id="payment" onchange="quote()">${Object.keys(payments).map(p=>'<option>'+p+'</option>').join('')}</select></label>
+    <p class="muted">Illustrative VAT 20% and financing by payment term. Prices lock at submission.</p><p id="quote"></p>${note}
+    <button id="saveDraft" onclick="newDraft()">Save draft</button>`);
+  }else if(page==='Order History'){
+    h=sec('Search and collaborate',note+'<input aria-label="Filter orders" placeholder="Filter orders" oninput="document.querySelectorAll(\'#orderTable tbody tr\').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))"><div id="orderTable">'+orders(os,o=>(r==='Operator'&&o.status==='Draft'?btn('submit',o.id,'Submit'):'')+btn('message',o.id,'Add message')+'<button onclick="attach('+o.id+')">Attach TXT</button>'+(r==='Operator'&&['Draft','Submitted','Held','Intelligence Review'].includes(o.status)?btn('withdraw',o.id,'Withdraw'):''))+'</div>')+sec('Conversation',table(['Order','Actor','Message'],S.messages.map(m=>[m.order_id,esc(m.actor),esc(m.body)])))+sec('Attachments',table(['Order','File'],S.attachments.map(a=>[a.order_id,'<a href="/api/attachment/'+a.id+'">'+esc(a.name)+'</a>'])));
+  }else if(page==='Risk Center'){
+    h=sec('ERP credit exposure',table(['Advisor','Customer','Credit (CU)','Debt (CU)','Open checks (CU)','Group reservations (CU)','Group available (CU)','Freshness'],S.customers.map(c=>[esc(c.advisor),esc(c.name),money(c.credit),money(c.debt),money(c.checks),money(c.reserved),money(c.available),c.fresh?'Fresh':'Review required']))+'<p class="muted">Snapshot: '+esc(S.erp_refresh)+' · Group credit is shared across customers under the same advisor. Snapshots older than 15 minutes require review.</p>');
+  }else if(page==='Approvals'||page==='Intelligence Review'){
+    let approval=page==='Approvals';h=sec(page,note+orders(os.filter(o=>approval?['Submitted','Intelligence Review','Held'].includes(o.status):['Intelligence Review','Held'].includes(o.status)),o=>approval&&r==='Approver'?(o.status==='Submitted'?btn('approve',o.id,'Approve'):'')+btn('reject',o.id,'Reject'):!approval&&r==='Analyst'?(o.status==='Intelligence Review'?btn('hold',o.id,'Hold'):'')+btn('resolve',o.id,'Resolve'):''));
+  }else if(page==='Commercial Terms'){
+    h=sec('Active terms',table(['Customer','Markup','Version'],S.customers.map(c=>[esc(c.name),(c.markup/100).toFixed(2)+'%',c.terms_version]))+`<label>Customer<select id="customer">${opts()}</select></label><label>Proposed markup (%)<input id="markup" type="number" min="0" max="100" value="6" step="0.01"></label><div class="actions"><button ${r!=='Operator'?'disabled':''} onclick="act('propose',{customer:+$('customer').value,markup:minor($('markup').value)})">Propose revision</button><button ${!['Operator','Approver'].includes(r)?'disabled':''} onclick="act('price_mail',{customer:+$('customer').value})">Generate price email</button></div>`)+sec('Revision history',table(['Version','Customer ID','Markup','Status','Decision'],S.terms.map(t=>[t.id,t.customer,t.markup/100+'%',esc(t.status),r==='Approver'&&t.status==='Pending'?btn('terms_approve',t.id,'Approve')+btn('terms_reject',t.id,'Reject'):''])));
+  }else if(page==='Integration Center'){
+    h=sec('ERP / SQL adapter','<span class="tag">Local SQLite · synthetic ERP</span><pre>SELECT customer, kind, SUM(amount) FROM ledger GROUP BY customer, kind;</pre><button '+(!['Analyst','Administrator'].includes(r)?'disabled':'')+' onclick="act(\'refresh\')">Refresh ERP snapshot</button><p>Last refresh: '+esc(S.erp_refresh)+'</p>'+table(['Customer','Debt (CU)','Checks (CU)'],S.customers.map(c=>[esc(c.name),money(c.debt),money(c.checks)])))+sec('Email adapter','<span class="tag">Simulated delivery only</span><p>Order and price notifications are stored in the local outbox. No SMTP connection is made.</p><button onclick="go(\'Mail Outbox\')">Inspect messages</button>');
+  }else if(page==='Mail Outbox'){
+    h=sec('Simulated messages',table(['To','Order','Subject','Body'],S.mail.map(m=>[esc(m.recipient),m.order_id??'—',esc(m.subject),esc(m.body)])));
+  }else if(page==='Audit Log'){
+    h=sec('Audit trail',r==='Administrator'?table(['UTC','Actor','Action','Entity','Event'],S.audit.map(a=>[esc(a.stamp),esc(a.actor),esc(a.action),esc(a.entity_type)+(a.entity_id?' #'+a.entity_id:''),esc(a.event)])):'Administrator role required.');
+  }else{
+    h=sec('Data administration',r==='Administrator'?'<div class="actions"><button onclick="act(\'backup\')">Create JSON snapshot</button><button '+(S.backup?'':'disabled')+' onclick="if(confirm(\'Restore the synthetic snapshot? Changes since the snapshot will be replaced.\'))act(\'recover\')">Restore snapshot</button></div>'+orders(S.orders,o=>o.archived?btn('restore',o.id,'Restore'):['Approved','Rejected','Withdrawn'].includes(o.status)?btn('archive',o.id,'Archive'):''):'Administrator role required.');
+  }
+  $('content').innerHTML=h;if(page==='New Order')quote()
+}
+async function attach(id){
+  let f=document.createElement('input'); f.type='file';f.accept='.txt';
+  f.onchange=()=>{let file=f.files[0];if(!file)return;if(file.size>200000){notice('TXT file must be at most 200 KB.',true);return}
+    let reader=new FileReader();reader.onload=()=>act('attach',{id,name:file.name,data:reader.result.split(',')[1]});reader.readAsDataURL(file)};
+  f.click()
+}
+load().catch(start);
+</script></body></html>

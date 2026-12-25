@@ -1,19 +1,18 @@
 # Security and Internal Control Framework
-Scope: independent public demo. No claim about employer production security.
+25 December 2026 | Independent demo; not production certification
 
-| Control | Demo implementation / evidence status |
+| Control | Implementation and evidence |
 |---|---|
-| Role-based access and segregation of duties | Server-side role checks; prior authorization test reported, live regression pending |
-| Order ownership | Operator ownership checks; prior test reported |
-| Session isolation | Separate visitor databases and random session token; prior cross-session test reported |
-| Cookie protection | HttpOnly, SameSite Strict, Secure on Render; source observation |
-| Session lifecycle | One-hour expiry from login/start; cleanup on new session creation |
-| Commercial terms | Proposal and approval workflow; regression pending |
-| Audit trail | Actor, action and timestamp; structured entity references incomplete |
-| Attachment controls | TXT only, 200 KB and 20 per workspace; prior test reported |
-| Data recovery | JSON backup/restore; excludes audit and synthetic ERP ledger |
-| Integration boundary | Synthetic ERP and local mail outbox; no live ERP or SMTP intended |
-| Resource limits | 100 sessions and 500 audit-count action limit; load test pending |
+| Role and order ownership | Selected negative tests pass; scoped orders, attachments, messages, mail for operators |
+| Session isolation | Random token, per-visitor databases, fixed one-hour lifetime; selected cross-session test pass |
+| Cookie | HttpOnly, SameSite Strict, Secure on Render; source observation |
+| Input and reference integrity | Field validation, product/customer checks, SQLite foreign keys; regression pass |
+| Duplicate prevention | Unique owner/request key, fingerprint, draft-only transition; parallel duplicate test pass |
+| Financial control | Versioned price snapshot, approved terms, 15-minute exposure freshness and credit check; regression pass |
+| Audit | Actor/action/type/entity ID/timestamp; local regression pass |
+| Attachment | TXT UTF-8, 200 KB, 20 per workspace; type/encoding and scoped retrieval verified; full boundary tests open |
+| Recovery | JSON visitor snapshot; dependency-safe restoration; audit retained; ledger excluded |
+| Integration | Synthetic ledger and local outbox; no external delivery |
+| Resource controls | 100 workspaces, 500 audit-event action cap; load test open |
 
-## Residual risks and verification
-Stale exposure routing, explicit terms version linkage, database foreign keys, concurrency/idempotency and finer-grained access require further work. Public demo credentials are intentionally public, not production authentication. Temporary storage is not durable. Verify TC-14–20 and perform source/history secret review before asserting release security. No penetration test or production certification is claimed.
+Public demo role switching is intentional. Analysts and approvers share a fictional review queue; production-level assignment, real identities, durable storage, performance, comprehensive security regression and formal acceptance require separate work. No penetration-test or production security certification is claimed.
