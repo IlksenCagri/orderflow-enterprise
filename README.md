@@ -13,6 +13,7 @@ An order request handled through email, spreadsheets and separate financial chec
 - Evaluate implementation against the traceability matrix and maintain residual risks rather than claim unsupported production results.
 
 ## Try the demo
+**Release status (25 December 2026):** version 1.1 is available in this repository and has passed local regression. The hosted demo was still serving the earlier release when last checked; the draft-to-submit instructions below apply to the local 1.1 version until Render deployment is verified.
 1. Select **Operator**, create a draft, then submit it from **Order History**.
 2. Select **Approver** to approve an eligible order; **Analyst** reviews exceptions and refreshes the synthetic ERP snapshot.
 3. Inspect **Risk Center**, **Commercial Terms**, **Mail Outbox** and **Audit Log** (Administrator).

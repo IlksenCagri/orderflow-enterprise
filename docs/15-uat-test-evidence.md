@@ -29,4 +29,4 @@ The independent portfolio is not an employer UAT record. Results below refer to 
 | TC-20 | Backup, archive, restore and check foreign keys | Pass locally; audit preserved, synthetic ledger excluded |
 
 ## Release and residual work
-The live predecessor was smoke-tested on 25 December: a 100 × 25.20 CU order was submitted and approved. The revised code's release must be verified after deployment. Full browser/UAT coverage, performance and formal production sign-off remain separate. No KPI benchmark or production acceptance is inferred from these tests.
+The live predecessor was smoke-tested on 25 December: a 100 × 25.20 CU order was submitted and approved. The v1.1 source/package revision was committed on 25 December (d2d6b41). A subsequent Render deployment list and visitor-browser check still showed the predecessor. The revised release must be verified after deployment; the local browser test could not run because the local Chromium executable was unavailable. Full browser/UAT coverage, performance and formal production sign-off remain separate. No KPI benchmark or production acceptance is inferred from these tests.

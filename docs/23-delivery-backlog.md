@@ -1,7 +1,7 @@
 # Public Delivery Backlog
 25 December 2026 | Reviewer-facing snapshot
 
-The authenticated Jira workspace contains 8 epics and 13 retrospective user stories for the independent portfolio. The key mapping below is publicly readable without Atlassian login. Implementation status describes demo 1.1, backed by the local regression evidence; live acceptance remains a distinct release check.
+The authenticated Jira workspace contains 8 epics and 13 retrospective user stories for the independent portfolio. The key mapping below is publicly readable without Atlassian login. Implementation status describes demo 1.1, backed by the local regression evidence; live acceptance remains a distinct release check. Jira currently records 11 of 13 stories as Done within the local portfolio scope, one In Progress (ORDF-19) and one To Do (ORDF-21). Six epics are Done; Order Management and UAT & Benefits Evaluation remain open.
 
 | Epic | Story | Acceptance / evidence status |
 |---|---|---|
