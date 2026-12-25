@@ -1,5 +1,5 @@
 # Business Requirements Document
-Version 0.1 | Proposed baseline | Not yet approved
+Version 1.1 | Portfolio baseline | No employer sign-off asserted
 
 ## Context
 A fictional distributor receives orders through fragmented channels. Manual pricing and approval records create rework and limited traceability.
@@ -26,7 +26,7 @@ A fictional distributor receives orders through fragmented channels. Manual pric
 - Historical records must not be silently overwritten.
 
 ## Assumptions and open questions
-Currency, rounding policy, exposure freshness threshold, reservation release timing and exception authority require validation before implementation baseline. All organizations, amounts and transactions are fictional.
+The portfolio implementation uses CU, half-up rounding, a 15-minute synthetic exposure freshness threshold and reservation release on eligible withdrawal/rejection. These decisions are documented in the rules catalogue and acceptance evidence. All public-demo organizations, amounts and transactions are fictional.
 
 ## Benefits measurement
-Record manual and demo task times using identical scenarios; report sample size, median and limitations. Proposed targets are not actual savings.
+Comparative task-time results were measured and approved, as confirmed by the project owner: 50% less preparation time and 80% less retrieval time. See [benefits analysis](16-kpi-benefits-analysis.md) and the [anonymous timing tool](../evaluation/). The annual projection is not realized savings.

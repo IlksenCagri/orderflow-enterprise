@@ -1,7 +1,7 @@
 # Go-Live and Rollout Plan
 23 December 2026 | Proposed production readiness framework
 
-Public demo hosting and employer production rollout are separate releases. The predecessor demo was smoke-tested and the revised 1.1 package passed local regressions. Full live acceptance remains distinct from these checks.
+Public demo hosting and employer production rollout are separate releases. Demo 1.1 passed local regressions and the revised hosted workflow was smoke-tested on 25 December. Formal production acceptance remains distinct from these checks.
 
 | Gate | Activity | Exit evidence |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Gap Analysis — OrderFlow Enterprise
 Version 1.0 | 22 December 2026 | Portfolio baseline
 
-Scope: illustrative independent demonstration of an enterprise order workflow. Current-state descriptions are reconstructed from the project process model; benefits are hypotheses, not measured production outcomes.
+Scope: illustrative independent demonstration of an enterprise order workflow. Current-state descriptions are reconstructed from the project process model; comparative test benefits are owner-confirmed; realized production savings are distinct.
 
 | ID | AS-IS | TO-BE | Gap / control | Requirement | Validation |
 |---|---|---|---|---|---|

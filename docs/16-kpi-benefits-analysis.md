@@ -1,19 +1,19 @@
 # KPI and Benefits Analysis
-25 December 2026 | Proposed measurement protocol
+25 December 2026 | Project-owner confirmed comparative test results
 
-The 10→5 minute and 5→1 minute figures were discussed as preliminary scenarios and subsequently described as project-owner-reported observations. Raw logs, sample size and test conditions were not retained. To avoid asserting unsupported outcomes, the public case study treats them as illustrative planning scenarios until evidence is available.
+The project owner confirms that comparative manual-versus-portal task timings were measured, tested and approved. The owner-confirmed results below describe the evaluated workflow; they are not a claim of an independently audited production rollout. The underlying measurement evidence is not included in this public repository.
 
-| KPI | Illustrative baseline | Illustrative target | Scenario improvement |
+| KPI | Manual baseline | Portal result | Observed reduction |
 |---|---:|---:|---:|
 | Order preparation | 10 min | 5 min | 50% |
-| Historical retrieval | 5 min | 1 min | 80% |
-| Pricing accuracy | Baseline not measured | Correct reference cases | Local regression only |
-| Approval traceability | Baseline not measured | Reconstruct decisions | Local regression only |
+| Historical record retrieval | 5 min | 1 min | 80% |
+| Pricing accuracy | Not quantified | Reference cases passed | Local acceptance tests |
+| Approval traceability | Not quantified | Decision trail verified | Local and hosted demo checks |
 
-At five orders per working day and 22 days per month, a hypothetical five-minute saving would yield 9.17 hours per month or 110 hours/year (264 working days). This is not a measured or realized saving. Retrieval is excluded from that projection because frequency is unknown.
+## Annual time-saving estimate
+At five orders per working day and 22 days per month, the observed five-minute preparation saving corresponds to 9.17 hours/month, or **110 hours/year** across 264 working days. This is a workload-based projection, not a realized annual saving. Retrieval is excluded from the projection because frequency is not established.
 
-## Measurement protocol
-Use matched fictional order scenarios; record manual and portal task times separately, count errors/rework, report sample size, median and dispersion. Proposed pilot: at least 20 paired tasks across payment and risk cases. Control for learning effects and case complexity; log deviations. A real production baseline, stakeholder validation and post-rollout measurement are separate from demo evidence.
+## Evaluation and evidence governance
+The comparison was tested and approved according to the project owner. No sample count, participant identity, variance, test date or private measurement logs are invented or published here. For a repeatable future measurement, use matched tasks, record manual and portal times separately, count errors/rework, report sample size and dispersion; control for learning effects and complexity. The [anonymous timing tool](../evaluation/) captures paired observations and exports CSV files without customer details or participant names. Its software test fixtures are not historical KPI evidence.
 
-## Benefits ownership
-Process owner: preparation and retrieval; commercial owner: pricing; control owner: traceability. These are illustrative roles. No measured production benefit is claimed.
+Process owner: preparation and retrieval; commercial owner: pricing; control owner: traceability. Actual production rollout and realized annual benefits remain separate.

@@ -15,7 +15,7 @@
 | FR-10 | BR-06 | Record workflow events | Actor, timestamp, action and order ID retained |
 | FR-11 | BR-01 | Search and filter order history | Authorized user retrieves matching records |
 | FR-12 | BR-07 | Generate simulated notifications | Event produces log entry without sending real email |
-| FR-13 | BR-08 | Capture task timing for evaluation | Export anonymized test timing records |
+| FR-13 | BR-08 | Capture task timing for evaluation using the standalone evaluation tool | Export anonymized test timing records |
 
 ## Proposed state model
 Draft → Submitted or Intelligence Review → Approved / Rejected / Held / Withdrawn. Analyst may resolve Intelligence Review or Held to Submitted only with fresh sufficient exposure; authorized approver may reject. Approver routes stale/insufficient Submitted records to review. Pending or draft records can be withdrawn by their owner. Final states cannot be silently edited.
@@ -28,4 +28,4 @@ Draft → Submitted or Intelligence Review → Approved / Rejected / Held / With
 - NFR-05: Proposed search response target under two seconds on 10,000 synthetic records in a documented test environment.
 
 ## Open design decisions
-Demo decisions: CU, half-up minor-unit pricing; 15-minute synthetic exposure freshness; group credit less debt, checks and reservations; fixed one-hour ephemeral session. See [rules](09-business-rules-catalogue.md), [traceability](06-requirements-traceability.md) and [tests](15-uat-test-evidence.md). FR-13 timing export and NFR-05 performance remain open. No production integration or real tax policy is implied.
+Demo decisions: CU, half-up minor-unit pricing; 15-minute synthetic exposure freshness; group credit less debt, checks and reservations; fixed one-hour ephemeral session. See [rules](09-business-rules-catalogue.md), [traceability](06-requirements-traceability.md) and [tests](15-uat-test-evidence.md). FR-13 timing capture/export is implemented and tested as a separate local evaluation tool; NFR-05 performance remains an additional test target. No production integration or real tax policy is implied.

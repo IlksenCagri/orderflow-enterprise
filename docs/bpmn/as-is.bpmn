@@ -1,52 +1,191 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="https://example.org/orderflow">
-<bpmn:process id="Process" name="as-is" isExecutable="false">
-<bpmn:startEvent id="Start" name="Order received"><bpmn:outgoing>F0</bpmn:outgoing></bpmn:startEvent>
-<bpmn:userTask id="Capture" name="Enter spreadsheet"><bpmn:incoming>F0</bpmn:incoming><bpmn:outgoing>F1</bpmn:outgoing></bpmn:userTask>
-<bpmn:userTask id="Price" name="Calculate price manually"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
-<bpmn:userTask id="Finance" name="Request finance check"><bpmn:incoming>F2</bpmn:incoming><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:userTask>
-<bpmn:exclusiveGateway id="Enough" name="Information sufficient?"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing><bpmn:outgoing>F5</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:userTask id="Email" name="Email approval request"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F6</bpmn:outgoing></bpmn:userTask>
-<bpmn:exclusiveGateway id="Decision" name="Approved?"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F7</bpmn:outgoing><bpmn:outgoing>F8</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:userTask id="Record" name="Record approval"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
-<bpmn:userTask id="Reject" name="Record rejection"><bpmn:incoming>F8</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:userTask>
-<bpmn:userTask id="Archive" name="Archive correspondence"><bpmn:incoming>F9</bpmn:incoming><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:userTask>
-<bpmn:endEvent id="End" name="Order recorded"><bpmn:incoming>F11</bpmn:incoming></bpmn:endEvent>
-<bpmn:sequenceFlow id="F0" sourceRef="Start" targetRef="Capture"/>
-<bpmn:sequenceFlow id="F1" sourceRef="Capture" targetRef="Price"/>
-<bpmn:sequenceFlow id="F2" sourceRef="Price" targetRef="Finance"/>
-<bpmn:sequenceFlow id="F3" sourceRef="Finance" targetRef="Enough"/>
-<bpmn:sequenceFlow id="F4" sourceRef="Enough" targetRef="Finance" name="No"/>
-<bpmn:sequenceFlow id="F5" sourceRef="Enough" targetRef="Email" name="Yes"/>
-<bpmn:sequenceFlow id="F6" sourceRef="Email" targetRef="Decision"/>
-<bpmn:sequenceFlow id="F7" sourceRef="Decision" targetRef="Record" name="Yes"/>
-<bpmn:sequenceFlow id="F8" sourceRef="Decision" targetRef="Reject" name="No"/>
-<bpmn:sequenceFlow id="F9" sourceRef="Record" targetRef="Archive"/>
-<bpmn:sequenceFlow id="F10" sourceRef="Reject" targetRef="Archive"/>
-<bpmn:sequenceFlow id="F11" sourceRef="Archive" targetRef="End"/>
-</bpmn:process>
-<bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="Process">
-<bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start"><dc:Bounds x="70" y="70" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Capture" bpmnElement="Capture"><dc:Bounds x="280" y="70" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Price" bpmnElement="Price"><dc:Bounds x="490" y="70" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Finance" bpmnElement="Finance"><dc:Bounds x="700" y="70" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Enough" bpmnElement="Enough" isMarkerVisible="true"><dc:Bounds x="910" y="70" width="50" height="50"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Email" bpmnElement="Email"><dc:Bounds x="70" y="240" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Decision" bpmnElement="Decision" isMarkerVisible="true"><dc:Bounds x="280" y="240" width="50" height="50"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Record" bpmnElement="Record"><dc:Bounds x="490" y="240" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Reject" bpmnElement="Reject"><dc:Bounds x="700" y="240" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_Archive" bpmnElement="Archive"><dc:Bounds x="910" y="240" width="150" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="Shape_End" bpmnElement="End"><dc:Bounds x="70" y="410" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNEdge id="Edge_F0" bpmnElement="F0"><di:waypoint x="106" y="88"/><di:waypoint x="280" y="110"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1"><di:waypoint x="430" y="110"/><di:waypoint x="490" y="110"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2"><di:waypoint x="640" y="110"/><di:waypoint x="700" y="110"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3"><di:waypoint x="850" y="110"/><di:waypoint x="910" y="95"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4"><di:waypoint x="960" y="95"/><di:waypoint x="700" y="110"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5"><di:waypoint x="960" y="95"/><di:waypoint x="70" y="280"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6"><di:waypoint x="220" y="280"/><di:waypoint x="280" y="265"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7"><di:waypoint x="330" y="265"/><di:waypoint x="490" y="280"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F8" bpmnElement="F8"><di:waypoint x="330" y="265"/><di:waypoint x="700" y="280"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F9" bpmnElement="F9"><di:waypoint x="640" y="280"/><di:waypoint x="910" y="280"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10"><di:waypoint x="850" y="280"/><di:waypoint x="910" y="280"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11"><di:waypoint x="1060" y="280"/><di:waypoint x="70" y="428"/></bpmndi:BPMNEdge>
-</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
+  <bpmn:process id="Process" name="as-is" isExecutable="false">
+    <bpmn:laneSet id="RoleLanes">
+      <bpmn:lane id="Lane1" name="Order operator">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Capture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Price</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Email</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Archive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane2" name="Finance reviewer">
+        <bpmn:flowNodeRef>Finance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Enough</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane3" name="Approver">
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Order received">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Capture" name="Enter spreadsheet">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Price" name="Calculate price manually">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Finance" name="Check financial exposure">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Enough" name="Information sufficient?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Email" name="Email approval request">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Decision" name="Approved?">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Record" name="Record approval">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Reject" name="Record rejection">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Archive" name="Archive correspondence">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End" name="Order recorded">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="Start" targetRef="Capture" />
+    <bpmn:sequenceFlow id="F1" sourceRef="Capture" targetRef="Price" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Price" targetRef="Finance" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Finance" targetRef="Enough" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Enough" targetRef="Finance" name="No" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Enough" targetRef="Email" name="Yes" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Email" targetRef="Decision" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Decision" targetRef="Record" name="Yes" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Decision" targetRef="Reject" name="No" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Record" targetRef="Archive" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Reject" targetRef="Archive" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Archive" targetRef="End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Process">
+      <bpmndi:BPMNShape id="Shape_Lane1" bpmnElement="Lane1" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="1650" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane2" bpmnElement="Lane2" isHorizontal="true">
+        <dc:Bounds x="30" y="210" width="1650" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane3" bpmnElement="Lane3" isHorizontal="true">
+        <dc:Bounds x="30" y="390" width="1650" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="95" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Capture" bpmnElement="Capture">
+        <dc:Bounds x="165" y="80" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Price" bpmnElement="Price">
+        <dc:Bounds x="350" y="80" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Finance" bpmnElement="Finance">
+        <dc:Bounds x="550" y="260" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Enough" bpmnElement="Enough" isMarkerVisible="true">
+        <dc:Bounds x="740" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Email" bpmnElement="Email">
+        <dc:Bounds x="855" y="80" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Decision" bpmnElement="Decision" isMarkerVisible="true">
+        <dc:Bounds x="1050" y="455" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Record" bpmnElement="Record">
+        <dc:Bounds x="1180" y="415" width="145" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Reject" bpmnElement="Reject">
+        <dc:Bounds x="1180" y="495" width="145" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Archive" bpmnElement="Archive">
+        <dc:Bounds x="1395" y="80" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="End">
+        <dc:Bounds x="1595" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F0" bpmnElement="F0">
+        <di:waypoint x="131" y="120" />
+        <di:waypoint x="165" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1">
+        <di:waypoint x="310" y="120" />
+        <di:waypoint x="350" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2">
+        <di:waypoint x="495" y="120" />
+        <di:waypoint x="520" y="120" />
+        <di:waypoint x="520" y="300" />
+        <di:waypoint x="550" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3">
+        <di:waypoint x="695" y="300" />
+        <di:waypoint x="740" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4">
+        <di:waypoint x="765" y="275" />
+        <di:waypoint x="765" y="235" />
+        <di:waypoint x="622" y="235" />
+        <di:waypoint x="622" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5">
+        <di:waypoint x="790" y="300" />
+        <di:waypoint x="825" y="300" />
+        <di:waypoint x="825" y="120" />
+        <di:waypoint x="855" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6">
+        <di:waypoint x="1000" y="120" />
+        <di:waypoint x="1025" y="120" />
+        <di:waypoint x="1025" y="480" />
+        <di:waypoint x="1050" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7">
+        <di:waypoint x="1100" y="480" />
+        <di:waypoint x="1140" y="480" />
+        <di:waypoint x="1140" y="447" />
+        <di:waypoint x="1180" y="447" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F8" bpmnElement="F8">
+        <di:waypoint x="1075" y="505" />
+        <di:waypoint x="1075" y="527" />
+        <di:waypoint x="1180" y="527" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F9" bpmnElement="F9">
+        <di:waypoint x="1325" y="447" />
+        <di:waypoint x="1360" y="447" />
+        <di:waypoint x="1360" y="105" />
+        <di:waypoint x="1395" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="1325" y="527" />
+        <di:waypoint x="1375" y="527" />
+        <di:waypoint x="1375" y="145" />
+        <di:waypoint x="1395" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="1540" y="120" />
+        <di:waypoint x="1595" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

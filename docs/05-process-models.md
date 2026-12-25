@@ -38,7 +38,7 @@ flowchart TD
  M --> N([Searchable history])
 ```
 
-These are conceptual flowcharts, not BPMN 2.0 executable models. Formal BPMN artifacts and validation are separate deliverables.
+These are simplified conceptual flowcharts. Editable descriptive BPMN 2.0 files with role swimlanes and decision gateways are provided separately: [AS-IS](bpmn/as-is.bpmn), [TO-BE](bpmn/to-be.bpmn). XML references and lane assignments were checked; execution and validation in a specialist BPMN viewer are outside this portfolio check.
 
 ## Control mapping
 Manual pricing -> BR-02 / FR-02; fragmented approval -> BR-04 / FR-06 and FR-07; limited history -> BR-06 / FR-10; exposure uncertainty -> BR-03 / FR-04 and FR-05.
